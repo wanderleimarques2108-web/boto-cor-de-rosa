@@ -28,9 +28,10 @@ cada rota pelo botão **Test Request**. Ela é gerada a partir de
 | --- | --- | --- |
 | **200** | OK | Consulta ou devolução deu certo |
 | **201** | Criado | Retirada registrada |
-| **400** | Pedido com problema | Campo vazio, data inválida, devolução antes da retirada, filtro inválido |
+| **400** | Pedido com problema | Campo vazio, data inválida, data de retirada no futuro ou antes da última devolução, devolução antes da retirada, filtro inválido |
 | **404** | Não encontrado | Exemplar ou empréstimo que não existe, ou rota que não existe |
 | **409** | Conflito | Exemplar já emprestado; empréstimo já devolvido |
+| **500** | Erro no servidor | Problema inesperado na API |
 
 ---
 
@@ -152,6 +153,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3333/api/emprestimos `
 | --- | --- | --- |
 | 400 | Campo vazio | `O campo "nome_leitor" é obrigatório.` |
 | 400 | Data inválida (ex.: `2026-02-30`) | `Data de retirada inválida. Use o formato AAAA-MM-DD.` |
+| 400 | Data de retirada no futuro | `A data de retirada não pode estar no futuro.` |
 | 400 | Retirada antes da última devolução do exemplar | `A data de retirada deve ser igual ou posterior à última devolução do exemplar B001 (19/11/2026).` |
 | 404 | Exemplar não existe | `Exemplar não encontrado.` |
 | **409** | **Exemplar já tem empréstimo em aberto** | `O exemplar B001 já está emprestado para Ana Souza desde 19/11/2026. Registre a devolução antes de emprestar de novo.` |

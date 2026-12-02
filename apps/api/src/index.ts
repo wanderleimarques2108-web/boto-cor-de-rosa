@@ -41,7 +41,7 @@ Bun.serve({
   // Assim a API nunca cai: ela responde com uma mensagem amigável.
   error(problema) {
     console.error(problema);
-    return erro(traduzirErroDoBanco(problema.message));
+    return traduzirErroDoBanco(problema.message);
   },
 });
 

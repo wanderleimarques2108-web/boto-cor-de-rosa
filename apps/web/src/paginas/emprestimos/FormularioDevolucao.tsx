@@ -27,6 +27,8 @@ type Props = {
 
 export function FormularioDevolucao({ emprestimo, aoFechar, aoSalvar }: Props) {
   const [dataDevolucao, setDataDevolucao] = useState(hoje());
+  // true enquanto a API não responde: bloqueia o botão (evita o clique duplo)
+  const [enviando, setEnviando] = useState(false);
 
   async function aoEnviar(evento: FormEvent) {
     evento.preventDefault();
@@ -36,6 +38,7 @@ export function FormularioDevolucao({ emprestimo, aoFechar, aoSalvar }: Props) {
       return;
     }
 
+    setEnviando(true);
     try {
       await registrarDevolucao(emprestimo.id, { data_devolucao: dataDevolucao });
       toast.success(`Devolução registrada: ${emprestimo.exemplar_codigo} está disponível de novo.`);
@@ -44,6 +47,7 @@ export function FormularioDevolucao({ emprestimo, aoFechar, aoSalvar }: Props) {
     } catch {
       // A mensagem de erro já foi mostrada por servicos/api.ts
     }
+    setEnviando(false);
   }
 
   return (
@@ -82,7 +86,9 @@ export function FormularioDevolucao({ emprestimo, aoFechar, aoSalvar }: Props) {
             <Button type="button" variant="outline" onClick={aoFechar}>
               Cancelar
             </Button>
-            <Button type="submit">Confirmar devolução</Button>
+            <Button type="submit" disabled={enviando}>
+              Confirmar devolução
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
