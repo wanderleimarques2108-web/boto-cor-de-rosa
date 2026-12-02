@@ -152,6 +152,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3333/api/emprestimos `
 | --- | --- | --- |
 | 400 | Campo vazio | `O campo "nome_leitor" é obrigatório.` |
 | 400 | Data inválida (ex.: `2026-02-30`) | `Data de retirada inválida. Use o formato AAAA-MM-DD.` |
+| 400 | Retirada antes da última devolução do exemplar | `A data de retirada deve ser igual ou posterior à última devolução do exemplar B001 (19/11/2026).` |
 | 404 | Exemplar não existe | `Exemplar não encontrado.` |
 | **409** | **Exemplar já tem empréstimo em aberto** | `O exemplar B001 já está emprestado para Ana Souza desde 19/11/2026. Registre a devolução antes de emprestar de novo.` |
 

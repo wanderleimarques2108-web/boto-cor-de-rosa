@@ -12,7 +12,7 @@
 import type { BunRequest } from "bun";
 import type { Emprestimo, EmprestimoDetalhado, NovaDevolucao, NovoEmprestimo } from "@biblioteca/tipos";
 import { banco } from "../banco/conexao";
-import { SITUACOES, calcularSituacao, dataValida, devolucaoEhValida, formatarData } from "../regras/emprestimos";
+import { SITUACOES, calcularSituacao, dataValida, devolucaoEhValida, formatarData, retiradaEhValida } from "../regras/emprestimos";
 import { erro, lerCorpo, verificarObrigatorios } from "./ajudantes";
 
 // JOIN = "junte com outra tabela". Assim trazemos, junto do empréstimo,
@@ -121,6 +121,18 @@ export async function criar(req: BunRequest) {
       `O exemplar ${exemplar.codigo} já está emprestado para ${emAberto.nome_leitor} ` +
         `desde ${formatarData(emAberto.data_retirada)}. Registre a devolução antes de emprestar de novo.`,
       409
+    );
+  }
+
+  // 5. REGRA: a retirada não pode ser antes da última devolução deste exemplar.
+  // MAX devolve a data mais recente (ou null, se ele nunca foi devolvido).
+  const { ultimaDevolucao } = banco
+    .query("SELECT MAX(data_devolucao) AS ultimaDevolucao FROM emprestimos WHERE exemplar_id = ?")
+    .get(exemplar.id) as { ultimaDevolucao: string | null };
+  if (ultimaDevolucao !== null && !retiradaEhValida(dados.data_retirada, ultimaDevolucao)) {
+    return erro(
+      `A data de retirada deve ser igual ou posterior à última devolução do exemplar ${exemplar.codigo} ` +
+        `(${formatarData(ultimaDevolucao)}).`
     );
   }
 

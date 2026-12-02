@@ -12,6 +12,8 @@
  * Regra adotada pelo grupo:
  *   3. A situação NÃO é digitada: sem data de devolução = "aberto";
  *      com data de devolução = "devolvido".
+ *   4. A retirada deve ser IGUAL ou POSTERIOR à última devolução do exemplar
+ *      (senão o livro estaria com duas pessoas ao mesmo tempo).
  *
  * Repare que estas funções não sabem nada de banco de dados nem de HTTP:
  * só recebem valores e devolvem uma resposta. Quem consulta o banco e
@@ -50,6 +52,11 @@ export function dataValida(texto: string) {
 // dá o mesmo resultado que comparar as datas.
 export function devolucaoEhValida(dataRetirada: string, dataDevolucao: string) {
   return dataDevolucao >= dataRetirada;
+}
+
+// Regra 4: retirada igual ou depois da última devolução do mesmo exemplar.
+export function retiradaEhValida(dataRetirada: string, ultimaDevolucao: string) {
+  return dataRetirada >= ultimaDevolucao;
 }
 
 // "2026-11-19" -> "19/11/2026" (para as mensagens que aparecem na tela)
