@@ -20,6 +20,7 @@ A função `criar` confere, nesta ordem, e para no primeiro problema:
 | 2 | A data está no formato `AAAA-MM-DD` e existe? | 400 |
 | 3 | O exemplar existe? | 404 |
 | 4 | O exemplar já tem empréstimo em aberto? | **409** |
+| 5 | A retirada é igual ou posterior à última devolução do exemplar? | 400 |
 
 Passou em tudo? Grava com `INSERT` e devolve **201** com o empréstimo criado.
 
