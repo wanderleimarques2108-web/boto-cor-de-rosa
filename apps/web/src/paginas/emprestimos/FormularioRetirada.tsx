@@ -39,6 +39,8 @@ export function FormularioRetirada({ aoFechar, aoSalvar }: Props) {
 
   // Lista para preencher o Select de exemplares
   const [exemplares, setExemplares] = useState<ExemplarComSituacao[]>([]);
+  // true enquanto a API não responde: bloqueia o botão (evita o clique duplo)
+  const [enviando, setEnviando] = useState(false);
 
   useEffect(() => {
     listarExemplares()
@@ -57,6 +59,7 @@ export function FormularioRetirada({ aoFechar, aoSalvar }: Props) {
       return;
     }
 
+    setEnviando(true);
     try {
       const emprestimo = await registrarRetirada(dados);
       toast.success(`Retirada registrada: ${emprestimo.exemplar_codigo} com ${emprestimo.nome_leitor}.`);
@@ -66,6 +69,7 @@ export function FormularioRetirada({ aoFechar, aoSalvar }: Props) {
       // A mensagem de erro (ex.: "já está emprestado") já foi mostrada por servicos/api.ts.
       // O formulário continua aberto para a pessoa corrigir.
     }
+    setEnviando(false);
   }
 
   return (
@@ -118,7 +122,9 @@ export function FormularioRetirada({ aoFechar, aoSalvar }: Props) {
             <Button type="button" variant="outline" onClick={aoFechar}>
               Cancelar
             </Button>
-            <Button type="submit">Registrar retirada</Button>
+            <Button type="submit" disabled={enviando}>
+              Registrar retirada
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

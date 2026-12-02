@@ -131,7 +131,7 @@ export const especificacao = {
         requestBody: corpoDoPedido("NovoEmprestimo"),
         responses: {
           201: respostaUm("Empréstimo registrado", "EmprestimoDetalhado"),
-          400: respostaDeErro("Campo vazio ou data inválida", 'O campo "nome_leitor" é obrigatório.'),
+          400: respostaDeErro("Campo vazio, data inválida, no futuro ou antes da última devolução", 'O campo "nome_leitor" é obrigatório.'),
           404: respostaDeErro("Exemplar não existe", "Exemplar não encontrado."),
           409: respostaDeErro(
             "Exemplar já emprestado",

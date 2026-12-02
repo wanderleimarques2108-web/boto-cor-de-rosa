@@ -12,7 +12,16 @@
 import type { BunRequest } from "bun";
 import type { Emprestimo, EmprestimoDetalhado, NovaDevolucao, NovoEmprestimo } from "@biblioteca/tipos";
 import { banco } from "../banco/conexao";
-import { SITUACOES, calcularSituacao, dataValida, devolucaoEhValida, formatarData, retiradaEhValida } from "../regras/emprestimos";
+import {
+  SITUACOES,
+  calcularSituacao,
+  dataValida,
+  devolucaoEhValida,
+  formatarData,
+  hoje,
+  retiradaEhValida,
+  retiradaEstaNoFuturo,
+} from "../regras/emprestimos";
 import { erro, lerCorpo, verificarObrigatorios } from "./ajudantes";
 
 // JOIN = "junte com outra tabela". Assim trazemos, junto do empréstimo,
@@ -99,9 +108,12 @@ export async function criar(req: BunRequest) {
     return erro(problema);
   }
 
-  // 2. Data num formato que o banco entende?
+  // 2. Data num formato que o banco entende, e que não está no futuro?
   if (!dataValida(dados.data_retirada)) {
     return erro("Data de retirada inválida. Use o formato AAAA-MM-DD.");
+  }
+  if (retiradaEstaNoFuturo(dados.data_retirada, hoje())) {
+    return erro("A data de retirada não pode estar no futuro.");
   }
 
   // 3. O exemplar existe?

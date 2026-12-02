@@ -1,6 +1,6 @@
 /*
- * FUNÇÕES DE DATA
- * Pequenas funções para mostrar e preencher datas na tela.
+ * FUNÇÕES DE DATA E TEXTO
+ * Pequenas funções para mostrar e preencher datas, e para buscar textos.
  * O banco guarda as datas como "AAAA-MM-DD"; a tela mostra "DD/MM/AAAA".
  */
 
@@ -21,4 +21,11 @@ export function hoje() {
   const mes = String(agora.getMonth() + 1).padStart(2, "0"); // getMonth começa em 0 (janeiro)
   const dia = String(agora.getDate()).padStart(2, "0");
   return `${agora.getFullYear()}-${mes}-${dia}`;
+}
+
+// Prepara um texto para a busca: sem acentos e em minúsculas.
+// "Lógica" -> "logica". O normalize("NFD") separa a letra do acento,
+// e o replace apaga os acentos.
+export function normalizar(texto: string) {
+  return texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 }

@@ -10,6 +10,7 @@
 // Status 404 = "não encontrado".
 // Status 409 = "conflito": o pedido é válido, mas choca com o que já está no banco
 //              (ex.: emprestar um livro que já está emprestado).
+// Status 500 = "erro no servidor": a culpa não é do pedido.
 export function erro(mensagem: string, status: number = 400) {
   return Response.json({ erro: mensagem }, { status: status });
 }
@@ -38,19 +39,20 @@ export async function lerCorpo(req: Request): Promise<any> {
 }
 
 // O SQLite devolve mensagens em inglês e bem técnicas.
-// Aqui traduzimos as mais comuns para algo que o usuário entenda.
+// Aqui traduzimos as mais comuns para uma resposta que o usuário entenda.
 export function traduzirErroDoBanco(mensagemOriginal: string) {
   if (mensagemOriginal.includes("UNIQUE constraint failed: emprestimos.exemplar_id")) {
-    return "Este exemplar já tem um empréstimo em aberto. Registre a devolução antes de emprestar de novo.";
+    return erro("Este exemplar já tem um empréstimo em aberto. Registre a devolução antes de emprestar de novo.", 409);
   }
   if (mensagemOriginal.includes("UNIQUE constraint failed")) {
-    return "Já existe um cadastro com esses dados (por exemplo, o mesmo código de exemplar).";
+    return erro("Já existe um cadastro com esses dados (por exemplo, o mesmo código de exemplar).", 409);
   }
   if (mensagemOriginal.includes("FOREIGN KEY constraint failed")) {
-    return "O exemplar informado não existe.";
+    return erro("O exemplar informado não existe.", 404);
   }
   if (mensagemOriginal.includes("CHECK constraint failed")) {
-    return "A data de devolução deve ser igual ou posterior à data de retirada.";
+    return erro("A data de devolução deve ser igual ou posterior à data de retirada.");
   }
-  return "Erro inesperado: " + mensagemOriginal;
+  // Não conhecemos o problema: os detalhes ficam só no terminal da API.
+  return erro("Erro inesperado no servidor. Tente de novo.", 500);
 }

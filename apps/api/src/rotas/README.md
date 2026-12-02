@@ -17,7 +17,7 @@ A função `criar` confere, nesta ordem, e para no primeiro problema:
 | Passo | Pergunta | Se falhar |
 | --- | --- | --- |
 | 1 | Os campos vieram preenchidos? | 400 |
-| 2 | A data está no formato `AAAA-MM-DD` e existe? | 400 |
+| 2 | A data está no formato `AAAA-MM-DD`, existe e não está no futuro? | 400 |
 | 3 | O exemplar existe? | 404 |
 | 4 | O exemplar já tem empréstimo em aberto? | **409** |
 | 5 | A retirada é igual ou posterior à última devolução do exemplar? | 400 |
