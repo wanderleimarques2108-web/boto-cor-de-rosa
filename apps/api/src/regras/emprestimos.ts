@@ -12,6 +12,9 @@
  * Regra adotada pelo grupo:
  *   3. A situação NÃO é digitada: sem data de devolução = "aberto";
  *      com data de devolução = "devolvido".
+ *   4. A retirada deve ser IGUAL ou POSTERIOR à última devolução do exemplar
+ *      (senão o livro estaria com duas pessoas ao mesmo tempo).
+ *   5. A retirada e a devolução não podem ter uma data FUTURA.
  *
  * Repare que estas funções não sabem nada de banco de dados nem de HTTP:
  * só recebem valores e devolvem uma resposta. Quem consulta o banco e
@@ -50,6 +53,25 @@ export function dataValida(texto: string) {
 // dá o mesmo resultado que comparar as datas.
 export function devolucaoEhValida(dataRetirada: string, dataDevolucao: string) {
   return dataDevolucao >= dataRetirada;
+}
+
+// Regra 4: retirada igual ou depois da última devolução do mesmo exemplar.
+export function retiradaEhValida(dataRetirada: string, ultimaDevolucao: string) {
+  return dataRetirada >= ultimaDevolucao;
+}
+
+// Regra 5: a retirada e a devolução não podem estar no futuro.
+export function dataEstaNoFuturo(data: string, dataDeHoje: string) {
+  return data > dataDeHoje;
+}
+
+// A data de hoje no formato "AAAA-MM-DD", no fuso do computador que roda a API.
+// (toISOString usaria UTC e, à noite no Brasil, já mostraria o dia seguinte.)
+export function hoje() {
+  const agora = new Date();
+  const mes = String(agora.getMonth() + 1).padStart(2, "0"); // getMonth começa em 0 (janeiro)
+  const dia = String(agora.getDate()).padStart(2, "0");
+  return `${agora.getFullYear()}-${mes}-${dia}`;
 }
 
 // "2026-11-19" -> "19/11/2026" (para as mensagens que aparecem na tela)

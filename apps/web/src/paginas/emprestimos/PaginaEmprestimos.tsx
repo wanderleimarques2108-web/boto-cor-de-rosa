@@ -19,7 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { SeloSituacao } from "@/components/SeloSituacao";
-import { formatarData } from "@/lib/formatar";
+import { formatarData, normalizar } from "@/lib/formatar";
 import { listarEmprestimos } from "@/servicos/api";
 import { FormularioRetirada } from "./FormularioRetirada";
 import { FormularioDevolucao } from "./FormularioDevolucao";
@@ -61,12 +61,12 @@ export function PaginaEmprestimos() {
     carregarEmprestimos();
   }, [situacao]);
 
-  const termo = busca.trim().toLowerCase();
+  const termo = normalizar(busca.trim());
   const emprestimosFiltrados = emprestimos.filter(
     (e) =>
-      e.exemplar_titulo.toLowerCase().includes(termo) ||
-      e.exemplar_codigo.toLowerCase().includes(termo) ||
-      e.nome_leitor.toLowerCase().includes(termo)
+      normalizar(e.exemplar_titulo).includes(termo) ||
+      normalizar(e.exemplar_codigo).includes(termo) ||
+      normalizar(e.nome_leitor).includes(termo)
   );
 
   return (

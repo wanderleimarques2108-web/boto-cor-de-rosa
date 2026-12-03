@@ -16,6 +16,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CabecalhoPagina } from "@/components/CabecalhoPagina";
+import { normalizar } from "@/lib/formatar";
 import { listarExemplares } from "@/servicos/api";
 
 export function PaginaExemplares() {
@@ -32,12 +33,12 @@ export function PaginaExemplares() {
       .finally(() => setCarregando(false));
   }, []);
 
-  const termo = busca.trim().toLowerCase();
+  const termo = normalizar(busca.trim());
   const exemplaresFiltrados = exemplares.filter(
     (x) =>
-      x.titulo.toLowerCase().includes(termo) ||
-      x.autor.toLowerCase().includes(termo) ||
-      x.codigo.toLowerCase().includes(termo)
+      normalizar(x.titulo).includes(termo) ||
+      normalizar(x.autor).includes(termo) ||
+      normalizar(x.codigo).includes(termo)
   );
 
   // filter(...).length = quantos itens passam no teste

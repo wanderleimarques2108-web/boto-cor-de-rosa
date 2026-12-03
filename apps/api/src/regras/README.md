@@ -4,7 +4,7 @@
 
 | Arquivo | O que tem |
 | --- | --- |
-| [emprestimos.ts](emprestimos.ts) | `calcularSituacao`, `dataValida`, `devolucaoEhValida`, `formatarData` e a lista `SITUACOES` |
+| [emprestimos.ts](emprestimos.ts) | `calcularSituacao`, `dataValida`, `devolucaoEhValida`, `retiradaEhValida`, `dataEstaNoFuturo`, `hoje`, `formatarData` e a lista `SITUACOES` |
 
 ## As regras
 
@@ -12,6 +12,8 @@
 Um exemplar só pode ter UM empréstimo em aberto por vez.     (enunciado)
 Devolução igual ou depois da retirada:  devolução >= retirada (enunciado)
 Sem data de devolução → "aberto"; com data → "devolvido"     (decisão do grupo)
+Retirada igual ou depois da última devolução do exemplar     (decisão do grupo)
+Retirada e devolução não podem ter data futura               (decisão do grupo)
 ```
 
 Repare que estas funções **não sabem nada** de banco de dados nem de HTTP: só recebem valores
