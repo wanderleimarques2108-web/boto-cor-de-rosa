@@ -28,7 +28,7 @@ Passou em tudo? Grava com `INSERT` e devolve **201** com o empréstimo criado.
 
 | Passo | Pergunta | Se falhar |
 | --- | --- | --- |
-| 1 | A data veio preenchida e é válida? | 400 |
+| 1 | A data veio preenchida, é válida e não está no futuro? | 400 |
 | 2 | O empréstimo existe? | 404 |
 | 3 | Ele ainda está em aberto? | 409 |
 | 4 | A devolução é no mesmo dia da retirada ou depois? | 400 |

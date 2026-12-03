@@ -15,12 +15,12 @@ import { banco } from "../banco/conexao";
 import {
   SITUACOES,
   calcularSituacao,
+  dataEstaNoFuturo,
   dataValida,
   devolucaoEhValida,
   formatarData,
   hoje,
   retiradaEhValida,
-  retiradaEstaNoFuturo,
 } from "../regras/emprestimos";
 import { erro, lerCorpo, verificarObrigatorios } from "./ajudantes";
 
@@ -112,7 +112,7 @@ export async function criar(req: BunRequest) {
   if (!dataValida(dados.data_retirada)) {
     return erro("Data de retirada inválida. Use o formato AAAA-MM-DD.");
   }
-  if (retiradaEstaNoFuturo(dados.data_retirada, hoje())) {
+  if (dataEstaNoFuturo(dados.data_retirada, hoje())) {
     return erro("A data de retirada não pode estar no futuro.");
   }
 
@@ -167,13 +167,16 @@ export async function devolver(req: BunRequest<"/api/emprestimos/:id/devolucao">
     return erro("Envie a data de devolução em formato JSON.");
   }
 
-  // 1. Campo preenchido e com data válida?
+  // 1. Campo preenchido, com data válida e que não está no futuro?
   const problema = verificarObrigatorios(dados, ["data_devolucao"]);
   if (problema) {
     return erro(problema);
   }
   if (!dataValida(dados.data_devolucao)) {
     return erro("Data de devolução inválida. Use o formato AAAA-MM-DD.");
+  }
+  if (dataEstaNoFuturo(dados.data_devolucao, hoje())) {
+    return erro("A data de devolução não pode estar no futuro.");
   }
 
   // 2. O empréstimo existe?
