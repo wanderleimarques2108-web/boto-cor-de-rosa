@@ -28,13 +28,17 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-muted/40 md:flex">
       {/* MENU LATERAL (em telas pequenas ele vira uma barra no topo) */}
       <aside className="border-b bg-background md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:border-r md:border-b-0">
+        {/* Foto do boto no topo do menu (arquivo em apps/web/public/boto.jpg) */}
+        <div className="px-5 pt-5">
+          <img src="/boto.jpg" alt="Boto-cor-de-rosa" className="h-32 w-full rounded-lg object-cover" />
+        </div>
         <div className="flex items-center gap-2 px-5 py-5">
           <div className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background">
             <BookOpen className="size-4" />
           </div>
           <div className="leading-tight">
             <p className="text-sm font-semibold">Biblioteca</p>
-            <p className="text-xs text-muted-foreground">Boto Cor de Rosa</p>
+            <p className="text-xs text-muted-foreground">Boto-Cor-de-Rosa</p>
           </div>
         </div>
 

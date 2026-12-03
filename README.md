@@ -1,6 +1,6 @@
-# 📚 Biblioteca Boto Cor de Rosa: empréstimos da biblioteca
+# 📚 Biblioteca Boto-Cor-de-Rosa: empréstimos da biblioteca
 
-Trabalho em grupo da N2 de **Programação para Sistemas Web**, **Grupo 01 · Boto Cor de Rosa**.
+Trabalho em grupo da N2 de **Programação para Sistemas Web**, **Grupo 01 · Boto-Cor-de-Rosa**.
 
 A biblioteca da turma precisa saber **quais exemplares estão disponíveis** e **com quem estão
 os exemplares emprestados**. A aplicação registra a **retirada** e a **devolução** de cada exemplar.
