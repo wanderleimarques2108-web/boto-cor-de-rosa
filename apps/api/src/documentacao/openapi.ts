@@ -163,7 +163,7 @@ export const especificacao = {
         responses: {
           200: respostaUm("Devolução registrada", "EmprestimoDetalhado"),
           400: respostaDeErro(
-            "Data inválida ou anterior à retirada",
+            "Data inválida, no futuro ou anterior à retirada",
             "A data de devolução deve ser igual ou posterior à retirada (19/11/2026)."
           ),
           404: respostaDeErro("Não encontrado", "Empréstimo não encontrado."),

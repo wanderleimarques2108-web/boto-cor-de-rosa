@@ -28,7 +28,7 @@ cada rota pelo botão **Test Request**. Ela é gerada a partir de
 | --- | --- | --- |
 | **200** | OK | Consulta ou devolução deu certo |
 | **201** | Criado | Retirada registrada |
-| **400** | Pedido com problema | Campo vazio, data inválida, data de retirada no futuro ou antes da última devolução, devolução antes da retirada, filtro inválido |
+| **400** | Pedido com problema | Campo vazio, data inválida, data no futuro, retirada antes da última devolução, devolução antes da retirada, filtro inválido |
 | **404** | Não encontrado | Exemplar ou empréstimo que não existe, ou rota que não existe |
 | **409** | Conflito | Exemplar já emprestado; empréstimo já devolvido |
 | **500** | Erro no servidor | Problema inesperado na API |
@@ -182,5 +182,6 @@ curl -X PUT http://localhost:3333/api/emprestimos/262/devolucao \
 | --- | --- | --- |
 | 400 | **Devolução antes da retirada** | `A data de devolução deve ser igual ou posterior à retirada (19/11/2026).` |
 | 400 | Data inválida | `Data de devolução inválida. Use o formato AAAA-MM-DD.` |
+| 400 | Data de devolução no futuro | `A data de devolução não pode estar no futuro.` |
 | 404 | Empréstimo não existe | `Empréstimo não encontrado.` |
 | 409 | Já foi devolvido | `Este empréstimo já foi devolvido em 19/11/2026.` |
